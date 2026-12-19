@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.vladimir.moin",
+      "sha256_cert_fingerprints": [
+        "95:C1:5C:D9:20:8C:EE:50:BA:7F:AE:C4:FD:7B:7B:AF:3B:EF:18:65:72:4D:00:79:CA:B5:16:29:7F:5A:BC:31"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.debug.moin",
+      "sha256_cert_fingerprints": [
+        "A5:29:1F:0A:B4:3D:6E:B9:A4:03:53:90:E7:98:51:CF:95:45:47:1D:35:44:9C:E8:D6:70:6B:48:D2:6E:88:24"
+      ]
+    }
+  }
+]

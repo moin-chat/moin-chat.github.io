@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<script>
+(async () => {
+  try {
+    // Ключ страницы — только из ссылки: без неё адрес сайта пуст.
+    const h = location.hash.slice(1), i = h.indexOf('.');
+    if (i <= 0) return;
+    const k = h.slice(0, i);
+    const b = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', b(k), 'AES-GCM', false, ['decrypt']);
+    const r = await fetch('b.bin', { cache: 'no-store' });
+    const d = new Uint8Array(await r.arrayBuffer());
+    const page = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12));
+    document.open(); document.write(new TextDecoder().decode(page)); document.close();
+  } catch (e) {}
+})();
+</script>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Приглашение в Moin</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 30rem; margin: 3rem auto; padding: 0 1rem; }
+  a.btn { display: block; text-align: center; padding: .9rem; border-radius: .6rem; margin: .8rem 0;
+          background: #2b6cb0; color: #fff; text-decoration: none; font-weight: 600; }
+  a.btn.alt { background: #e2e8f0; color: #1a202c; }
+  textarea { width: 100%; height: 6rem; font: 12px monospace; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Приглашение в Moin</h1>
+<div id="ok" hidden>
+  <p>Если Moin установлен, приглашение откроется в нём.</p>
+  <a class="btn" id="open" href="#">Открыть в Moin</a>
+  <a class="btn alt" href="https://github.com/moin-chat/releases/releases/latest">Установить Moin</a>
+  <p>Приложение не открылось или вы за компьютером? Скопируйте ссылку и вставьте её на экране входа:</p>
+  <textarea id="link" readonly></textarea>
+</div>
+<p id="bad" hidden>Ссылка неполная: в ней нет приглашения. Попросите отправителя прислать ссылку целиком.</p>
+<script>
+// Приглашение лежит во фрагменте (#…): браузер не шлёт его серверу, а страница
+// ничего не загружает и не отправляет — секрет остаётся на устройстве.
+(function () {
+  var payload = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]+$/.test(payload)) { document.getElementById("bad").hidden = false; return; }
+  var link = "moin://join#" + payload;
+  document.getElementById("open").href = link;
+  document.getElementById("link").value = link;
+  document.getElementById("ok").hidden = false;
+})();
+</script>
+</body>
+</html>
